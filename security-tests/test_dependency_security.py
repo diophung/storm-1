@@ -28,7 +28,7 @@ class DependencySecurity(unittest.TestCase):
         values = maven("pom.xml", "log4j.version")
         self.assertTrue(values, "Missing  log4j.version")
         for value in values:
-            self.assertGreaterEqual(version(value), version("2.17.2"))
+            self.assertGreaterEqual(version(value), version("2.25.4"))
 
     def test_junit_version(self):
         values = maven("pom.xml", "junit.version")
@@ -52,7 +52,7 @@ class DependencySecurity(unittest.TestCase):
         values = maven("pom.xml", "thrift.version")
         self.assertTrue(values, "Missing  thrift.version")
         for value in values:
-            self.assertGreaterEqual(version(value), version("0.14.2"))
+            self.assertGreaterEqual(version(value), version("0.24.0"))
 
     def test_calcite_version(self):
         values = maven("pom.xml", "calcite.version")
@@ -76,19 +76,19 @@ class DependencySecurity(unittest.TestCase):
         values = maven("external/storm-hive/pom.xml", "libthrift")
         self.assertTrue(values, "Missing  libthrift")
         for value in values:
-            self.assertGreaterEqual(version(value), version("0.14.2"))
+            self.assertGreaterEqual(version(value), version("0.24.0"))
 
     def test_log4j_core(self):
         values = maven("examples/storm-mqtt-examples/pom.xml", "log4j-core")
         self.assertTrue(values, "Missing  log4j-core")
         for value in values:
-            self.assertGreaterEqual(version(value), version("2.17.2"))
+            self.assertGreaterEqual(version(value), version("2.25.4"))
 
     def test_log4j_slf4j_impl(self):
         values = maven("examples/storm-mqtt-examples/pom.xml", "log4j-slf4j-impl")
         self.assertTrue(values, "Missing  log4j-slf4j-impl")
         for value in values:
-            self.assertGreaterEqual(version(value), version("2.17.2"))
+            self.assertGreaterEqual(version(value), version("2.25.4"))
 
     def test_httpclient(self):
         values = maven("external/storm-opentsdb/pom.xml", "httpclient")
@@ -113,6 +113,35 @@ class DependencySecurity(unittest.TestCase):
         self.assertTrue(values, "Missing  commons-collections")
         for value in values:
             self.assertGreaterEqual(version(value), version("3.2.2"))
+
+    def test_guava_jre(self):
+        values = maven("pom.xml", "guava.version")
+        self.assertTrue(values)
+        for value in values:
+            self.assertTrue(value.endswith("-jre"))
+            self.assertGreaterEqual(version(value[:-4]), (33, 8, 0))
+
+    def test_jackson_runtime(self):
+        values = maven("pom.xml", "jackson.version")
+        self.assertTrue(values)
+        for value in values:
+            release = version(value)
+            self.assertGreaterEqual(release, (2, 18, 11))
+            self.assertFalse((2, 19) <= release < (2, 21, 7))
+            self.assertFalse((2, 22) <= release < (2, 22, 3))
+        for module in ("jackson-databind", "jackson-core"):
+            self.assertEqual(maven("pom.xml", module), ["${jackson.version}"])
+
+    def test_mqtt_broker_and_storage(self):
+        path = "examples/storm-mqtt-examples/pom.xml"
+        broker = maven(path, "activemq-broker")
+        self.assertTrue(broker)
+        for value in broker:
+            release = version(value)
+            self.assertGreaterEqual(release, (5, 19, 8))
+            self.assertFalse((6, 0) <= release < (6, 2, 7))
+        for module in ("activemq-mqtt", "activemq-kahadb-store"):
+            self.assertEqual(maven(path, module), broker)
 
 
 if __name__ == "__main__":
