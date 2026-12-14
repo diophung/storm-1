@@ -230,7 +230,7 @@
         <compojure.version>1.1.9</compojure.version>
         <hiccup.version>0.3.6</hiccup.version>
         <commons-compress.version>1.21</commons-compress.version>
-        <commons-io.version>2.5</commons-io.version>
+        <commons-io.version>2.14.0</commons-io.version>
         <commons-lang.version>2.5</commons-lang.version>
         <commons-exec.version>1.1</commons-exec.version>
         <commons-collections.version>3.2.2</commons-collections.version>
@@ -246,8 +246,8 @@
         <clojure.tools.logging.version>0.2.3</clojure.tools.logging.version>
         <clojure.math.numeric-tower.version>0.0.1</clojure.math.numeric-tower.version>
         <carbonite.version>1.5.0</carbonite.version>
-        <snakeyaml.version>1.11</snakeyaml.version>
-        <httpclient.version>4.3.3</httpclient.version>
+        <snakeyaml.version>2.2</snakeyaml.version>
+        <httpclient.version>4.5.14</httpclient.version>
         <clojure.tools.cli.version>0.2.4</clojure.tools.cli.version>
         <disruptor.version>3.3.2</disruptor.version>
         <jgrapht.version>0.9.0</jgrapht.version>
@@ -255,7 +255,7 @@
         <netty.version>3.9.0.Final</netty.version>
         <sysout-over-slf4j.version>1.0.2</sysout-over-slf4j.version>
         <log4j-over-slf4j.version>1.6.6</log4j-over-slf4j.version>
-        <log4j.version>2.16.0</log4j.version>
+        <log4j.version>2.17.2</log4j.version>
         <slf4j.version>1.7.7</slf4j.version>
         <metrics.version>3.1.0</metrics.version>
         <clojure.tools.nrepl.version>0.2.3</clojure.tools.nrepl.version>
@@ -270,12 +270,12 @@
         <kryo.version>3.0.3</kryo.version>
         <servlet.version>2.5</servlet.version>
         <joda-time.version>2.3</joda-time.version>
-        <thrift.version>0.9.3</thrift.version>
-        <junit.version>4.11</junit.version>
+        <thrift.version>0.14.2</thrift.version>
+        <junit.version>4.13.2</junit.version>
         <metrics-clojure.version>2.5.1</metrics-clojure.version>
         <hdrhistogram.version>2.1.7</hdrhistogram.version>
 
-        <calcite.version>1.11.0</calcite.version>
+        <calcite.version>1.32.0</calcite.version>
 
         <jackson.version>2.12.6.1</jackson.version>
         <maven-surefire.version>2.18.1</maven-surefire.version>
